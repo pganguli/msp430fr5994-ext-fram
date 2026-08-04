@@ -1,3 +1,7 @@
 .clangd
 Debug/
 Release/
+
+# Output of the command-line build (see Makefile). CCS puts its own output in
+# Debug/ or Release/ above; this is the same image built without the IDE.
+build/

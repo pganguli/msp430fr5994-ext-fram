@@ -69,14 +69,20 @@
 //   q <ss> <data>           SSWR  -- special sector write (00-FF)
 //******************************************************************************
 
-#define CHIP_104Q
-// #define CHIP_108QI
-// #define CHIP_116QSN
+// Which part is attached. The build system can override this with
+// --define=CHIP_xxx (see the Makefile's CHIP variable); the default below
+// applies only when nothing has been selected already, which is the case for
+// a plain CCS GUI build.
+#if !defined(CHIP_104Q) && !defined(CHIP_108QI) && !defined(CHIP_116QSN)
+#define CHIP_108QI
+#endif
 
 #include <msp430.h>
 #include <stdint.h>
 
-#if !defined(CHIP_104Q) && !defined(CHIP_108QI) && !defined(CHIP_116QSN)
+// Exactly one, not at least one: two chips defined at once silently builds a
+// mixture of the two command sets and the wrong MAX_ADDR.
+#if (defined(CHIP_104Q) + defined(CHIP_108QI) + defined(CHIP_116QSN)) != 1
 #error "Define exactly one of CHIP_104Q, CHIP_108QI, or CHIP_116QSN"
 #endif
 
